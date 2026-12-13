@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cubing Apprentice</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=20261213-23" />
+  </head>
+  <body class="dark">
+    <header class="topbar">
+      <nav class="main-nav" aria-label="Main navigation">
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <button class="nav-link active" data-view="learn">Learn</button>
+        <button class="nav-link" data-view="practice">Practice<span class="practice-flag" aria-hidden="true">🚩</span></button>
+        <button class="nav-link" data-view="algorithms">Algorithms</button>
+        <button class="nav-link" data-view="timer">Timer</button>
+      </nav>
+
+        <div class="header-actions">
+          <button class="icon-button" id="themeButton" aria-label="Toggle theme">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.64 5.64l1.42 1.42M16.94 16.94l1.42 1.42M18.36 5.64l-1.42 1.42M7.06 16.94l-1.42-1.42"/><circle cx="12" cy="12" r="4"/></svg>
+          </button>
+          <div class="avatar" aria-label="User profile">A</div>
+        </div>
+
+        <a class="brand" href="#" aria-label="Cubing Apprentice home">
+          <img class="brand-mark" src="logo.svg" alt="" />
+          <span>Cubing <strong>Apprentice</strong></span>
+        </a>
+    </header>
+
+    <div class="corner-doodles">
+      <button class="cube-doodle cube-doodle-top-right" type="button" aria-label="Tap the cube for a surprise">
+        <svg class="cube-doodle-art" viewBox="0 0 100 100" aria-hidden="true">
+        <path class="doodle-speed-lines" d="m4 43 7 3m-8 8 7 1m75-39 6-5" />
+        <path class="doodle-face doodle-top top-gold" d="m50 10 38 20-38 20-38-20z" />
+        <path class="doodle-face doodle-left left-cyan" d="m12 30 38 20v40L12 70z" />
+        <path class="doodle-face doodle-right right-coral" d="m50 50 38-20v40L50 90z" />
+        <path class="doodle-grid" d="m37 16.7 39 20m-13-26.7-39 20m-13-6.7 39 20m-39-13.3 39 20M24.7 36.7v40m12.6-33.4v40m-25.3 0L50 63.3m-38-6.6L50 76.7m26-40v40M63.3 43.3v40M50 63.3l38-20M50 76.7l38-20" />
+        <path class="doodle-outline" d="m50 10 38 20v40L50 90 12 70V30z" />
+        <path class="doodle-glint" d="m31 22 17-9m-29 20 18 10" />
+        <path class="doodle-spark" d="m93 17 1.5 4.5L99 23l-4.5 1.5L93 29l-1.5-4.5L87 23l4.5-1.5z" />
+        </svg>
+        <span class="doodle-flag" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 22V3" /><path d="M6 4c5-3 8 3 14 0v9c-6 3-9-3-14 0z" /></svg></span>
+      </button>
+      <button class="cube-doodle cube-doodle-bottom-left" type="button" aria-label="Tap the cube for a surprise">
+        <svg class="cube-doodle-art" viewBox="0 0 100 100" aria-hidden="true">
+        <path class="doodle-speed-lines" d="m89 47 7-3m-7 11 8-1m-83-37-6-5" />
+        <path class="doodle-face doodle-top top-lime" d="m50 10 38 20-38 20-38-20z" />
+        <path class="doodle-face doodle-left left-orange" d="m12 30 38 20v40L12 70z" />
+        <path class="doodle-face doodle-right right-blue" d="m50 50 38-20v40L50 90z" />
+        <path class="doodle-grid" d="m37 16.7 39 20m-13-26.7-39 20m-13-6.7 39 20m-39-13.3 39 20M24.7 36.7v40m12.6-33.4v40m-25.3 0L50 63.3m-38-6.6L50 76.7m26-40v40M63.3 43.3v40M50 63.3l38-20M50 76.7l38-20" />
+        <path class="doodle-outline" d="m50 10 38 20v40L50 90 12 70V30z" />
+        <path class="doodle-glint" d="m31 22 17-9m-29 20 18 10" />
+        <path class="doodle-spark" d="m8 14 1.5 4.5L14 20l-4.5 1.5L8 26l-1.5-4.5L2 20l4.5-1.5z" />
+        <path class="doodle-orbit" d="M68 29c7-8 12-14 17-17" />
+        <path class="doodle-cubie-piece" d="m83 5 10 5-10 5-10-5z" />
+        <path class="doodle-cubie-piece doodle-cubie-left" d="m73 10 10 5v10l-10-5z" />
+        <path class="doodle-cubie-piece doodle-cubie-right" d="m83 15 10-5v10l-10 5z" />
+        </svg>
+        <span class="doodle-flag" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 22V3" /><path d="M6 4c5-3 8 3 14 0v9c-6 3-9-3-14 0z" /></svg></span>
+      </button>
+      <button class="cube-doodle cube-doodle-bottom-right" type="button" aria-label="Tap the cubing graduate for a surprise">
+        <svg class="cube-doodle-art" viewBox="0 0 100 100" aria-hidden="true">
+          <path class="doodle-speed-lines" d="m9 43-6-3m6 11-7 1m11 12-5 5" />
+          <path class="doodle-spark" d="m88 27 1.5 4.5L94 33l-4.5 1.5L88 39l-1.5-4.5L82 33l4.5-1.5z" />
+          <path class="doodle-mascot-line" d="m25 51-10 6-2 7m62-13 10 5 3-8M40 75l-3 10-5 3h12l4-4m10-9 3 10 7 3h9l-6-4-1-11" />
+          <circle class="doodle-mascot-hand" cx="13" cy="65" r="4" />
+          <circle class="doodle-mascot-hand" cx="88" cy="47" r="4" />
+          <path class="doodle-mascot-boot" d="m32 86 13 1-1 4H30zm34 0 9 2 4 3H66z" />
+          <path class="doodle-face doodle-top top-gold" d="m50 17 29 15-29 16-29-16z" />
+          <path class="doodle-face doodle-left left-cyan" d="m21 32 29 16v32L21 64z" />
+          <path class="doodle-face doodle-right right-coral" d="m50 48 29-16v32L50 80z" />
+          <path class="doodle-mascot-grid" d="m31 37 19 10.5m-19 5 19 10.5m-19 5L50 78m-19-38v32m9-27v32" />
+          <ellipse class="doodle-mascot-cheek" cx="57" cy="60" rx="3" ry="2" />
+          <ellipse class="doodle-mascot-cheek" cx="72" cy="52" rx="3" ry="2" />
+          <circle class="doodle-mascot-eye" cx="60" cy="55" r="2.4" />
+          <circle class="doodle-mascot-eye" cx="70" cy="49.5" r="2.4" />
+          <circle class="doodle-mascot-glint" cx="60.8" cy="54.2" r=".8" />
+          <circle class="doodle-mascot-glint" cx="70.8" cy="48.7" r=".8" />
+          <path class="doodle-mascot-line" d="M61 65q5 5 10-2" />
+          <path class="doodle-outline" d="m50 17 29 15v32L50 80 21 64V32z" />
+          <path class="doodle-mascot-cap" d="m50 5 30 14-30 15-30-15z" />
+          <path class="doodle-mascot-cap" d="m39 24 11 5 11-5-2 8-9 5-9-5z" />
+          <path class="doodle-mascot-tassel" d="m79 19 5 3v9" />
+          <circle class="doodle-mascot-hand" cx="84" cy="32" r="2.5" />
+        </svg>
+        <span class="doodle-flag" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 22V3" /><path d="M6 4c5-3 8 3 14 0v9c-6 3-9-3-14 0z" /></svg></span>
+      </button>
+    </div>
+
+    <main>
+      <div class="page-view active" id="learn-view">
+        <section class="landing-hero" aria-labelledby="welcomeTitle">
+          <div class="welcome-banner">
+            <div class="welcome-banner-main">
+              <div class="welcome-banner-kicker">
+                <span class="welcome-kicker-dot" aria-hidden="true"></span>
+                <span>CUBE CORNER</span>
+                <span class="welcome-kicker-divider" aria-hidden="true">/</span>
+                <span>WELCOME EDITION</span>
+              </div>
+              <h1 id="welcomeTitle">Welcome, <span>cubing friend.</span></h1>
+              <p>Every solver starts with one turn. Find a friendly lesson, explore a method, and learn at your own pace.</p>
+              <button class="primary-button" id="startButton">
+                Find your first lesson
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+              <div class="mini-game-controls">
+                <button class="mini-game-button" id="miniGameStart" type="button">Mini Game!</button>
+                <button class="mini-game-button" id="miniGameEnd" type="button" hidden>End Mini Game</button>
+                <span class="sr-only" id="miniGameStatus" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+            <aside class="welcome-news-card" aria-label="What's new">
+              <div class="welcome-news-heading">
+                <span class="welcome-news-live" aria-hidden="true"></span>
+                <span class="welcome-news-new">NEW</span>
+                <span class="welcome-news-divider" aria-hidden="true">/</span>
+                <span>ALGORITHM LIBRARY</span>
+              </div>
+              <span class="welcome-cube-mark" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </span>
+              <h2>Watch the algorithms come to life.</h2>
+              <p>Explore cube cases with clear, one-move-at-a-time 3D demos.</p>
+              <button class="welcome-news-link" type="button" data-home-view="algorithms">
+                Visit the library <span aria-hidden="true">→</span>
+              </button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="resource-grid" aria-label="Cubing resources">
+          <button class="resource-card" data-home-view="practice">
+            <span class="resource-icon tutorial-icon" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </span>
+            <span class="resource-copy">
+              <strong>3×3 Tutorials</strong>
+              <small>Start learning step-by-step</small>
+            </span>
+            <span class="resource-arrow" aria-hidden="true">↗</span>
+          </button>
+
+          <button class="resource-card" data-home-view="practice">
+            <span class="resource-icon methods-icon" aria-hidden="true">
+              <i>B</i><i>C</i><i>R</i><i>Z</i>
+            </span>
+            <span class="resource-copy">
+              <strong>Speedcubing Methods</strong>
+              <small>Beginner, CFOP, Roux, and ZZ</small>
+            </span>
+            <span class="resource-arrow" aria-hidden="true">↗</span>
+          </button>
+
+          <button class="resource-card" data-home-view="timer">
+            <span class="resource-icon timer-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><circle cx="16" cy="18" r="11"></circle><path d="M12 3h8M16 7v3M16 18l5-4"></path></svg>
+            </span>
+            <span class="resource-copy">
+              <strong>Solve Timer</strong>
+              <small>Practice, save times, and improve</small>
+            </span>
+            <span class="resource-arrow" aria-hidden="true">↗</span>
+          </button>
+
+          <button class="resource-card" data-home-view="algorithms">
+            <span class="resource-icon algorithms-icon" aria-hidden="true"><i>R</i><i>U</i><i>R'</i></span>
+            <span class="resource-copy">
+              <strong>Algorithm Library</strong>
+              <small>Learn popular moves one turn at a time</small>
+            </span>
+            <span class="resource-arrow" aria-hidden="true">↗</span>
+          </button>
+
+          <div class="resource-card cube-resource">
+            <div class="cube-scene">
+              <button class="cube-turn-button" id="cubeTurnButton" type="button" aria-label="Turn the cube one move toward a checkerboard pattern" title="Click the cube to turn it">
+                <span class="gan-cube" id="cubeModel" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="resource-copy">
+              <strong>Interactive Cube</strong>
+              <small>Click once to turn a layer toward a checkerboard.</small>
+              <div class="cube-caption">Click the cube to turn it</div>
+              <div class="cube-progress" id="cubeProgress" aria-live="polite">0 / 6 turns to checkerboard</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="method-marquee" aria-label="Cubing methods: Beginner, CFOP, Roux, and ZZ">
+          <div class="marquee-track" aria-hidden="true">
+            <div class="marquee-group">
+              <span>BEGINNER</span><i></i><span>CFOP</span><i></i><span>ROUX</span><i></i><span>ZZ</span><i></i>
+            </div>
+            <div class="marquee-group">
+              <span>BEGINNER</span><i></i><span>CFOP</span><i></i><span>ROUX</span><i></i><span>ZZ</span><i></i>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="page-view practice-view" id="practice-view">
+        <div class="practice-heading">
+          <span class="eyebrow">CHOOSE YOUR METHOD</span>
+          <h2>Learning paths</h2>
+          <p>Follow a structured path from your first solve to advanced speedcubing.</p>
+        </div>
+        <div class="method-grid practice-grid">
+          <article class="method-card featured" data-method="beginner">
+            <div class="card-top"><span class="level">Beginner</span><span class="steps">7 steps</span></div>
+            <div class="method-icon beginner-icon" aria-hidden="true"><span></span><span></span><span></span></div>
+            <h3>Beginner Method</h3>
+            <p>Learn the fundamentals with a simple, 7-step layer-by-layer method.</p>
+            <div class="progress-row"><div class="progress-track"><span style="width: 0%"></span></div><small>0%</small></div>
+            <button class="card-button">Continue <span>→</span></button>
+          </article>
+          <article class="method-card" data-method="cfop">
+            <div class="card-top"><span class="level intermediate">Intermediate</span><span class="steps">4 steps</span></div>
+            <div class="method-icon cfop-icon" aria-hidden="true"><span>C</span><b>F</b><em>O</em><i>P</i></div>
+            <h3>CFOP</h3>
+            <p>Cross, F2L, OLL, and PLL—the most popular speedcubing method.</p>
+            <div class="progress-row"><div class="progress-track"><span style="width: 0%"></span></div><small>0%</small></div>
+            <button class="card-button">Explore <span>→</span></button>
+          </article>
+          <article class="method-card" data-method="roux">
+            <div class="card-top"><span class="level advanced">Advanced</span><span class="steps">5 steps</span></div>
+            <div class="method-icon roux-icon" aria-hidden="true"><div></div><div></div></div>
+            <h3>Roux</h3>
+            <p>Build blocks, solve the remaining pieces, and reduce move count.</p>
+            <div class="progress-row"><div class="progress-track"><span style="width: 0%"></span></div><small>0%</small></div>
+            <button class="card-button">Explore <span>→</span></button>
+          </article>
+          <article class="method-card" data-method="zz">
+            <div class="card-top"><span class="level advanced">Advanced</span><span class="steps">3 steps</span></div>
+            <div class="method-icon zz-icon" aria-hidden="true"><div class="z1"></div><div class="z2"></div><div class="z3"></div></div>
+            <h3>ZZ</h3>
+            <p>Orient edges early, then solve with efficient turn mechanics.</p>
+            <div class="progress-row"><div class="progress-track"><span style="width: 0%"></span></div><small>0%</small></div>
+            <button class="card-button">Explore <span>→</span></button>
+          </article>
+        </div>
+      </section>
+
+      <section class="page-view algorithms-view" id="algorithms-view">
+        <div class="practice-heading">
+          <span class="eyebrow">LEARN THE MOVES</span>
+          <h2>Algorithm library</h2>
+          <p>Browse standard 3×3 cases, then follow each algorithm turn by turn on the 3D cube.</p>
+        </div>
+        <p class="algorithm-accuracy-note" role="note">
+          Accuracy note: algorithms can have valid variations, and a few cube setups are generated from their listed sequence. Check the linked source if a case or move looks incorrect.
+        </p>
+        <div class="algorithm-pack-section">
+          <h3>Choose a pack</h3>
+          <div class="algorithm-packs" id="algorithmPacks" role="group" aria-label="Algorithm packs"></div>
+        </div>
+        <div class="algorithm-filters">
+          <label>
+            <span>Method</span>
+            <select id="algorithmMethodFilter">
+              <option value="all">All methods</option>
+              <option value="Beginner">Beginner</option>
+              <option value="CFOP">CFOP</option>
+              <option value="Roux">Roux</option>
+              <option value="ZZ">ZZ</option>
+            </select>
+          </label>
+          <label class="algorithm-search">
+            <span>Search cases</span>
+            <input id="algorithmSearch" type="search" placeholder="Search name or moves" autocomplete="off">
+          </label>
+        </div>
+        <p class="algorithm-results" id="algorithmResults" aria-live="polite"></p>
+        <div class="algorithm-grid" id="algorithmGrid" aria-label="Algorithms"></div>
+        <nav class="algorithm-pagination" id="algorithmPagination" aria-label="Algorithm pages">
+          <button type="button" class="algorithm-control secondary" id="algorithmPagePrevious">← Previous</button>
+          <span id="algorithmPageStatus"></span>
+          <button type="button" class="algorithm-control secondary" id="algorithmPageNext">Next →</button>
+        </nav>
+        <p class="algorithm-library-note">Includes 41 F2L, 57 OLL, 21 PLL, and 42 CMLL cases, plus the 10-case 2-Look OLL subset. Roux LSE is taught as intuitive M/U block work rather than a fixed algorithm set; ZZ uses OCLL and PLL for last layer.</p>
+      </section>
+
+      <section class="page-view timer-view" id="timer-view">
+        <div class="timer-layout">
+          <aside class="timer-sidebar">
+            <span class="eyebrow">SOLVE TIMER</span>
+            <h2>Practice</h2>
+            <div class="event-select">
+              <span>Event</span>
+              <strong><span class="mini-cube">■</span> 3×3×3</strong>
+            </div>
+            <div class="session-stats">
+              <div><span>Session mean</span><strong id="sessionMean">—</strong></div>
+              <div><span>Best time</span><strong id="bestTime">—</strong></div>
+              <div><span>Solves</span><strong id="solveCount">0</strong></div>
+            </div>
+          </aside>
+
+          <div class="timer-main">
+            <div class="timer-scramble-row">
+              <button class="timer-small-button" id="timerPreviousScramble" aria-label="Previous scramble">←</button>
+              <div class="timer-scramble" id="timerScramble">R U R' U' R' F R2 U' R' U' R U R' F'</div>
+              <button class="timer-small-button" id="timerShuffleButton" aria-label="Generate new scramble">↻</button>
+            </div>
+            <button class="big-time" id="bigTimer" aria-label="Start timer">
+              <span id="timerValue">0.00</span>
+              <small id="timerHint">Press Space or click to start</small>
+            </button>
+          </div>
+
+          <aside class="times-panel">
+            <div class="times-heading">
+              <strong>Session times</strong>
+              <button id="clearTimes">Clear</button>
+            </div>
+            <ol id="timeList">
+              <li class="empty-times">No solves yet</li>
+            </ol>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <template id="bossDoodleTemplate">
+      <button class="cube-doodle cube-doodle-clone is-boss" type="button" aria-label="Mini-boss dragon cube: the fastest climber">
+        <svg class="cube-doodle-art" viewBox="0 0 100 100" aria-hidden="true">
+          <path class="boss-tail" d="M76 65q17 0 16 13-1 7-9 5" />
+          <path class="boss-tail-tip" d="m84 79 8-7-1 9 4 6-10-1-7 4 2-9z" />
+          <path class="boss-wing" d="m22 44-17-13 3 24 13 10 8-9zm56 0 17-13-3 24-13 10-8-9z" />
+          <path class="boss-wing-lines" d="m9 39 12 14m70-14L79 53" />
+          <path class="boss-horn" d="M31 34Q24 21 30 10q8 7 13 19m13 0q5-12 14-19 6 11-1 24" />
+          <path class="doodle-face boss-top" d="m50 17 31 16-31 17-31-17z" />
+          <path class="doodle-face boss-left" d="m19 33 31 17v34L19 67z" />
+          <path class="doodle-face boss-right" d="m50 50 31-17v34L50 84z" />
+          <path class="doodle-grid" d="m35 42 15 8m-15 10 15 8m-15 2 15 8m-21-35v30" />
+          <path class="doodle-outline" d="m50 17 31 16v34L50 84 19 67V33z" />
+          <ellipse class="boss-eye-white" cx="60" cy="55" rx="5" ry="6" />
+          <ellipse class="boss-eye-white" cx="73" cy="48" rx="5" ry="6" />
+          <circle class="boss-eye" cx="62" cy="56" r="2.3" />
+          <circle class="boss-eye" cx="75" cy="49" r="2.3" />
+          <circle class="boss-eye-glint" cx="62.8" cy="55" r="1" />
+          <circle class="boss-eye-glint" cx="75.8" cy="48" r="1" />
+          <circle class="boss-cheek" cx="57" cy="64" r="3" />
+          <circle class="boss-cheek" cx="75" cy="57" r="3" />
+          <path class="boss-mouth" d="M61 68q7 8 14-2" />
+          <path class="boss-fang" d="m65 70 3 4 2-4" />
+          <path class="boss-claw" d="m43 82-2 7 5-2m13-3 3 6 3-4" />
+          <path class="doodle-spark" d="m10 20 1.5 4.5L16 26l-4.5 1.5L10 32l-1.5-4.5L4 26l4.5-1.5z" />
+          <path class="doodle-spark" d="m88 36 1.2 3.2 3.3 1.3-3.3 1.2-1.2 3.3-1.3-3.3-3.2-1.2 3.2-1.3z" />
+        </svg>
+        <span class="doodle-boss-crown" aria-hidden="true">
+          <svg viewBox="0 0 44 36">
+            <path class="boss-crown-gold" d="m5 25-2-16 10 8L21 3l9 14 11-8-4 17q-16 5-32-1z" />
+            <path class="boss-crown-band" d="M6 24q16 5 31 1l-1 7q-14 4-29-1z" />
+            <circle class="boss-crown-jewel" cx="22" cy="27" r="2.7" />
+            <circle class="boss-crown-jewel" cx="12" cy="22" r="1.5" />
+            <circle class="boss-crown-jewel" cx="32" cy="23" r="1.5" />
+          </svg>
+        </span>
+        <span class="doodle-flag" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 22V3" /><path d="M6 4c5-3 8 3 14 0v9c-6 3-9-3-14 0z" /></svg></span>
+      </button>
+    </template>
+    <template id="doodleExplosionTemplate">
+      <div class="doodle-explosion" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <path class="explosion-burst" d="m50 3 8 22 17-13-5 23 25 2-19 15 20 17-25-2 2 25-18-17-8 22-8-22-18 17 2-25-25 2 20-17L-1 37l25-2-5-23 17 13z" />
+          <path class="explosion-scratch" d="m30 30 9 8m30 12 10-7m-39 20 10-5m14 13 6 8" />
+          <path class="explosion-ray" d="m50 0v-8m39 20 7-6M99 51h9M82 88l7 7M17 85l-6 7M2 50h-9M13 16 6 9" />
+          <text class="explosion-word" x="50" y="58" text-anchor="middle">POP!</text>
+        </svg>
+      </div>
+    </template>
+    <dialog class="game-over-dialog" id="gameOverDialog" aria-labelledby="gameOverTitle" aria-describedby="gameOverCopy">
+      <button class="game-over-close" id="gameOverClose" type="button" aria-label="Close game over message">×</button>
+      <div class="game-over-emblem" aria-hidden="true">🚩</div>
+      <p class="game-over-kicker">THE CUBES GOT THERE FIRST</p>
+      <h2 class="game-over-title" id="gameOverTitle">YOU LOSE!</h2>
+      <p class="game-over-copy" id="gameOverCopy">A flag now flies over Practice. Can you stop them next time?</p>
+      <button class="game-over-replay" id="gameOverReplay" type="button">Run it back</button>
+    </dialog>
+    <dialog class="algorithm-dialog" id="algorithmDialog" aria-labelledby="algorithmTitle" aria-describedby="algorithmPurpose">
+      <button class="algorithm-dialog-close" id="algorithmClose" type="button" aria-label="Close algorithm demo">×</button>
+      <div class="algorithm-dialog-layout">
+        <div class="algorithm-stage-pane">
+          <div class="algorithm-cube-stage">
+            <span class="gan-cube algorithm-main-cube" id="algorithmCubeModel" aria-label="3D Rubik's Cube"></span>
+          </div>
+          <span class="algorithm-turn-chip" id="algorithmTurnChip">Ready</span>
+        </div>
+        <div class="algorithm-instructions">
+          <p class="algorithm-dialog-kicker" id="algorithmMethod"></p>
+          <h2 id="algorithmTitle"></h2>
+          <p class="algorithm-purpose" id="algorithmPurpose"></p>
+          <div class="algorithm-notation-box">
+            <span>Algorithm</span>
+            <strong id="algorithmNotation"></strong>
+          </div>
+          <p class="algorithm-step-copy" id="algorithmStepCopy" aria-live="polite"></p>
+          <ol class="algorithm-move-list" id="algorithmMoveList" aria-label="Algorithm moves"></ol>
+          <div class="algorithm-controls">
+            <button type="button" class="algorithm-control secondary" id="algorithmReset">Reset</button>
+            <button type="button" class="algorithm-control secondary" id="algorithmPrevious">← Previous</button>
+            <button type="button" class="algorithm-control primary" id="algorithmNext">Next move →</button>
+          </div>
+          <p class="algorithm-notation-help">R = right · U = up · ' = counter-clockwise when viewed at that face · 2 = half-turn</p>
+          <a class="algorithm-source" id="algorithmSource" target="_blank" rel="noopener noreferrer">Check notation source ↗</a>
+        </div>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="algorithm-data.js?v=20261213-1"></script>
+    <script src="script.js?v=20261213-2"></script>
+  </body>
+</html>
